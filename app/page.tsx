@@ -83,7 +83,6 @@ function LogoMark() {
       <span className="logo-badge">Z&amp;B</span>
       <span className="logo-word">
         Zuri Hair &amp; Beauty
-        <small>SALON &amp; SPA</small>
       </span>
     </span>
   );
@@ -236,7 +235,7 @@ export default function HomePage() {
   };
 
   const pickDate = (d: Date) => {
-    if (isPastDay(d)) return;
+    if (isPastDay(d) || d.getDay() === 0) return; // closed Sundays
     setDateKey(toDateKey(d));
     setTime(null);
   };
@@ -767,6 +766,7 @@ export default function HomePage() {
                           {days.map((d) => {
                             const key = toDateKey(d);
                             const past = isPastDay(d);
+                            const isSunday = d.getDay() === 0;
                             const hasBookings = bookings.some(
                               (b) => b.date === key && b.staffId === staff.id && b.status !== "cancelled"
                             );
@@ -776,10 +776,10 @@ export default function HomePage() {
                             return (
                               <button
                                 key={key}
-                                className={`cal-day ${past ? "past" : ""} ${full ? "full" : ""} ${isToday(d) ? "today" : ""} ${dateKey === key ? "selected" : ""} ${hasBookings ? "has-bookings" : ""}`}
-                                disabled={past || full}
+                                className={`cal-day ${past ? "past" : ""} ${full ? "full" : ""} ${isSunday ? "closed" : ""} ${isToday(d) ? "today" : ""} ${dateKey === key ? "selected" : ""} ${hasBookings ? "has-bookings" : ""}`}
+                                disabled={past || full || isSunday}
                                 onClick={() => pickDate(d)}
-                                title={isToday(d) ? "Today" : undefined}
+                                title={isSunday ? "Closed Sundays" : isToday(d) ? "Today" : undefined}
                               >
                                 {d.getDate()}
                               </button>
@@ -787,7 +787,7 @@ export default function HomePage() {
                           })}
                         </div>
                         <p style={{ fontSize: 13, color: "var(--ink-soft)", marginTop: 10 }}>
-                          ● Today &nbsp;·&nbsp; Rose outline = {staff.name} already has bookings that day &nbsp;·&nbsp; Dashed + struck through = fully booked
+                          ● Today &nbsp;·&nbsp; Rose outline = {staff.name} already has bookings that day &nbsp;·&nbsp; Dashed + struck through = fully booked &nbsp;·&nbsp; Greyed out = closed Sundays
                         </p>
                       </div>
                       <div>

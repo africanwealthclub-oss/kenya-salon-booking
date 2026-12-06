@@ -45,8 +45,8 @@ export const SERVICES: Service[] = [
 
 export const STAFF: Staff[] = [
   { id: "wanjiru", name: "Wanjiru", role: "Senior Braider", tagline: "Braids & Natural Hair", specialties: ["Braids & Hair"], photo: px(36538034, 800), photoAlt: "Wanjiru, senior braider, smiling with braided hair" },
-  { id: "achieng", name: "Achieng", role: "Nail Technician", tagline: "Colour & Silk Press", specialties: ["Nails"], photo: px(4677856, 800), photoAlt: "Achieng, nail technician, doing a manicure" },
-  { id: "njeri", name: "Njeri", role: "Esthetician & Masseuse", tagline: "Nails & Skin", specialties: ["Facials", "Massage & Spa"], photo: px(7446659, 800), photoAlt: "Njeri, esthetician, giving a facial treatment" },
+  { id: "achieng", name: "Achieng", role: "Nail Technician", tagline: "Nails", specialties: ["Nails"], photo: px(4677856, 800), photoAlt: "Achieng, nail technician, doing a manicure" },
+  { id: "njeri", name: "Njeri", role: "Esthetician & Masseuse", tagline: "Skin & Spa", specialties: ["Facials", "Massage & Spa"], photo: px(7446659, 800), photoAlt: "Njeri, esthetician, giving a facial treatment" },
   { id: "kamau", name: "Kamau", role: "Master Barber", tagline: "Barbering", specialties: ["Barber"], photo: px(2061820, 800), photoAlt: "Kamau, master barber, cutting a client's hair" },
 ];
 
@@ -71,11 +71,7 @@ export function staffForService(service: Service): Staff[] {
 }
 
 export function formatPrice(kes: number): string {
-  return new Intl.NumberFormat("en-KE", {
-    style: "currency",
-    currency: "KES",
-    maximumFractionDigits: 0,
-  }).format(kes);
+  return "Ksh " + new Intl.NumberFormat("en-KE", { maximumFractionDigits: 0 }).format(kes);
 }
 
 export function formatDuration(min: number): string {
@@ -158,13 +154,13 @@ export type CustomerDemoBooking = {
 };
 
 export const CUSTOMER_UPCOMING: CustomerDemoBooking[] = [
-  { id: "c1", serviceId: "signature-facial", staffId: "njeri", dateLabel: "Sat 6 Dec 2026", date: "2026-12-06", time: "13:00", status: "CONFIRMED", priceKes: 3500, durationMin: 60, depositPaid: true },
-  { id: "c2", serviceId: "knotless-braids", staffId: "wanjiru", dateLabel: "Sat 13 Dec 2026", date: "2026-12-13", time: "10:00", status: "CONFIRMED", priceKes: 4500, durationMin: 180, depositPaid: true },
-  { id: "c3", serviceId: "gel-nails", staffId: "achieng", dateLabel: "Tue 16 Dec 2026", date: "2026-12-16", time: "11:00", status: "PENDING", priceKes: 3000, durationMin: 120, depositPaid: false },
+  { id: "c1", serviceId: "signature-facial", staffId: "njeri", dateLabel: "Sat 5 Dec 2026", date: "2026-12-05", time: "13:00", status: "CONFIRMED", priceKes: 3500, durationMin: 60, depositPaid: true },
+  { id: "c2", serviceId: "knotless-braids", staffId: "wanjiru", dateLabel: "Sat 12 Dec 2026", date: "2026-12-12", time: "10:00", status: "CONFIRMED", priceKes: 4500, durationMin: 180, depositPaid: true },
+  { id: "c3", serviceId: "gel-nails", staffId: "achieng", dateLabel: "Wed 16 Dec 2026", date: "2026-12-16", time: "11:00", status: "PENDING", priceKes: 3000, durationMin: 120, depositPaid: false },
 ];
 
 export const CUSTOMER_PAST: CustomerDemoBooking[] = [
-  { id: "p1", serviceId: "silk-press", staffId: "achieng", dateLabel: "Sat 29 Nov 2026", date: "2026-11-29", time: "10:00", status: "COMPLETED", priceKes: 2500, durationMin: 90, depositPaid: true },
-  { id: "p2", serviceId: "classic-mani-pedi", staffId: "achieng", dateLabel: "Sat 15 Nov 2026", date: "2026-11-15", time: "12:00", status: "COMPLETED", priceKes: 2500, durationMin: 90, depositPaid: true },
-  { id: "p3", serviceId: "full-body-massage", staffId: "njeri", dateLabel: "Sat 1 Nov 2026", date: "2026-11-01", time: "15:00", status: "COMPLETED", priceKes: 4000, durationMin: 60, depositPaid: true },
+  { id: "p1", serviceId: "silk-press", staffId: "achieng", dateLabel: "Sat 28 Nov 2026", date: "2026-11-28", time: "10:00", status: "COMPLETED", priceKes: 2500, durationMin: 90, depositPaid: true },
+  { id: "p2", serviceId: "classic-mani-pedi", staffId: "achieng", dateLabel: "Sat 14 Nov 2026", date: "2026-11-14", time: "12:00", status: "COMPLETED", priceKes: 2500, durationMin: 90, depositPaid: true },
+  { id: "p3", serviceId: "full-body-massage", staffId: "njeri", dateLabel: "Sat 31 Oct 2026", date: "2026-10-31", time: "15:00", status: "COMPLETED", priceKes: 4000, durationMin: 60, depositPaid: true },
 ];

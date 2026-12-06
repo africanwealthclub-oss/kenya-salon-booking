@@ -99,6 +99,10 @@ export default function CustomerPage() {
       setNotice("Pick a date from today onwards.");
       return;
     }
+    if (isSundayKey(newDate)) {
+      setNotice("The salon is closed on Sundays — pick another day.");
+      return;
+    }
     if (!isSlotFree(liveBookings, b.staffId, newDate, newTime, b.durationMin)) {
       setNotice("That slot is already taken — pick another time.");
       return;
@@ -119,6 +123,11 @@ export default function CustomerPage() {
     setNotice(
       `${serviceById(b.serviceId)?.name ?? "Booking"} on ${b.dateLabel} cancelled. The slot is free again for other customers.`
     );
+  };
+
+  const isSundayKey = (key: string) => {
+    const [y, m, d] = key.split("-").map(Number);
+    return new Date(y, m - 1, d).getDay() === 0;
   };
 
   const waChat = `https://wa.me/${SALON_WHATSAPP}?text=${encodeURIComponent("Hello Zuri Hair & Beauty, I need to change my booking.")}`;
@@ -253,7 +262,9 @@ export default function CustomerPage() {
                                   onChange={(e) => { setNewDate(e.target.value); setNewTime(null); }}
                                 />
                               </div>
-                              {newDate && (
+                              {newDate && (isSundayKey(newDate) ? (
+                                <p style={{ fontSize: 13, color: "var(--ink-soft)", marginTop: 10 }}>The salon is closed on Sundays — no times available. Pick another day.</p>
+                              ) : (
                                 <div className="slot-list">
                                   {TIME_SLOTS.map((slot) => {
                                     const fits = isSlotFree(liveBookings, b.staffId, newDate, slot, b.durationMin);
@@ -270,7 +281,7 @@ export default function CustomerPage() {
                                     );
                                   })}
                                 </div>
-                              )}
+                              ))}
                               <div className="row-actions">
                                 <button className="btn btn-primary btn-small" disabled={!newDate || !newTime} onClick={() => saveReschedule(b)}>
                                   Save new time

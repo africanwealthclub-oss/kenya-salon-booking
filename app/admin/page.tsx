@@ -65,10 +65,13 @@ export default function AdminPage() {
   const [calDay, setCalDay] = useState(todayKey());
   const [remindersOn, setRemindersOn] = useState(true);
   const [depositRequired, setDepositRequired] = useState(true);
+  const [greeting, setGreeting] = useState("Good morning");
 
   useEffect(() => {
     setBookings(loadBookings());
     setMounted(true);
+    const h = new Date().getHours();
+    setGreeting(h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening");
   }, []);
 
   const refresh = () => setBookings(loadBookings());
@@ -156,7 +159,7 @@ export default function AdminPage() {
       <div className="dash-main">
         <div className="dash-topbar">
           <div className="dash-topbar-main">
-            <h1>Good morning, Wanjiru</h1>
+            <h1>{greeting}, Wanjiru</h1>
             <p className="topbar-sub">Here&apos;s what&apos;s happening at the salon today.</p>
           </div>
           <input

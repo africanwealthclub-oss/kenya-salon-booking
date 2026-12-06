@@ -628,6 +628,7 @@ p { margin: 0 0 12px; }
 }
 .cal-day.past { opacity: 0.55; cursor: not-allowed; background: var(--bg); border: 1px dashed var(--border); text-decoration: line-through; }
 .cal-day.full { opacity: 0.55; cursor: not-allowed; background: var(--bg); border: 1px dashed var(--border); text-decoration: line-through; }
+.cal-day.closed { opacity: 0.55; cursor: not-allowed; background: var(--bg); border: 1px dashed var(--border); }
 .cal-day.today::after {
   content: "";
   position: absolute;
